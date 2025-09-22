@@ -6,7 +6,7 @@ class ChatbotWidgetWithEmail {
     this.messages = [];
     this.userId = null;
     this.isVerified = false;
-    this.apiBaseUrl = "http://localhost:5000/api";
+    this.apiBaseUrl = "http://localhost:5001/api";
 
     this.initializeElements();
     this.bindEvents();
@@ -157,13 +157,27 @@ class ChatbotWidgetWithEmail {
 
       if (data.success) {
         this.userId = data.user_id;
-        this.showStatus(
-          "Doğrulama kodu e-posta adresinize gönderildi",
-          "success"
-        );
-        this.emailForm.style.display = "none";
-        this.codeForm.style.display = "block";
-        this.codeInputs[0].focus();
+        
+        // Test kodu kontrolü
+        if (data.test_code) {
+          this.showStatus(
+            `Test kodu oluşturuldu: ${data.test_code}`,
+            "success"
+          );
+          this.emailForm.style.display = "none";
+          this.codeForm.style.display = "block";
+          this.clearCodeInputs();
+          // Test kodunu otomatik doldur
+          this.fillTestCode(data.test_code);
+        } else {
+          this.showStatus(
+            "Doğrulama kodu e-posta adresinize gönderildi",
+            "success"
+          );
+          this.emailForm.style.display = "none";
+          this.codeForm.style.display = "block";
+          this.codeInputs[0].focus();
+        }
       } else {
         this.showStatus(data.message, "error");
       }
@@ -287,6 +301,15 @@ class ChatbotWidgetWithEmail {
       input.value = "";
     });
     this.codeInputs[0].focus();
+  }
+
+  fillTestCode(code) {
+    // Test kodunu otomatik doldur
+    for (let i = 0; i < code.length && i < this.codeInputs.length; i++) {
+      this.codeInputs[i].value = code[i];
+    }
+    // Otomatik doğrulama yap
+    setTimeout(() => this.verifyCode(), 500);
   }
 
   async sendMessage() {

@@ -1,6 +1,6 @@
 class AdminPanel {
   constructor() {
-    this.apiBaseUrl = "http://127.0.0.1:5000/api";
+    this.apiBaseUrl = "http://127.0.0.1:5001/api";
     this.currentSection = "dashboard";
     this.refreshInterval = null;
     this.charts = {};
@@ -205,7 +205,6 @@ class AdminPanel {
       this.updateRecentActivity(activity);
       this.createDashboardCharts(stats);
     } catch (error) {
-      console.error("Dashboard yükleme hatası:", error);
     }
   }
 
@@ -216,7 +215,6 @@ class AdminPanel {
         return await response.json();
       }
     } catch (error) {
-      console.error("İstatistik yükleme hatası:", error);
     }
 
     // Fallback mock data
@@ -237,7 +235,6 @@ class AdminPanel {
         return await response.json();
       }
     } catch (error) {
-      console.error("Son aktivite yükleme hatası:", error);
     }
 
     return [];
@@ -376,7 +373,6 @@ class AdminPanel {
         this.updateUsersTable([]);
       }
     } catch (error) {
-      console.error("Kullanıcı yükleme hatası:", error);
       this.updateUsersTable([]);
     }
   }
@@ -436,7 +432,6 @@ class AdminPanel {
         this.updateChatList([]);
       }
     } catch (error) {
-      console.error("Sohbet yükleme hatası:", error);
       this.updateChatList([]);
     }
   }
@@ -486,7 +481,6 @@ class AdminPanel {
         this.updateAnalytics(analytics);
       }
     } catch (error) {
-      console.error("Analitik yükleme hatası:", error);
     }
   }
 
@@ -563,7 +557,6 @@ class AdminPanel {
         this.updateServiceRequests([]);
       }
     } catch (error) {
-      console.error("Servis talepleri yükleme hatası:", error);
       this.updateServiceRequests([]);
     }
   }
@@ -621,7 +614,6 @@ class AdminPanel {
 
   handleSearch(query) {
     // Implement search functionality based on current section
-    console.log("Arama:", query);
   }
 
   startAutoRefresh() {

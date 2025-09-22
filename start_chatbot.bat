@@ -41,13 +41,13 @@ timeout /t 6 /nobreak >nul
 
 REM Tarayiciyi ac
 echo Tarayici aciliyor...
-start "" "http://127.0.0.1:5000/chatbot-with-product-verification.html"
+start "" "http://127.0.0.1:5001/chatbot-with-product-verification.html"
 
 echo.
 echo ===============================================
 echo   CHATBOT BASLATILDI
 echo ===============================================
-echo   URL: http://127.0.0.1:5000/chatbot-with-product-verification.html
+echo   URL: http://127.0.0.1:5001/chatbot-with-product-verification.html
 echo   Sunucuyu kapatmak icin "Chatbot Server" penceresini kapatin
 echo ===============================================
 echo.

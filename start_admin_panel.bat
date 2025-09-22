@@ -42,9 +42,9 @@ echo.
 echo ===============================================
 echo  ADMIN PANEL BILGILERI:
 echo ===============================================
-echo  Admin Panel URL: http://127.0.0.1:5000/admin-panel.html
-echo  Chatbot URL:     http://127.0.0.1:5000/chatbot-with-product-verification.html
-echo  API Base URL:    http://127.0.0.1:5000/api
+echo  Admin Panel URL: http://127.0.0.1:5001/admin-panel.html
+echo  Chatbot URL:     http://127.0.0.1:5001/chatbot-with-product-verification.html
+echo  API Base URL:    http://127.0.0.1:5001/api
 echo ===============================================
 echo.
 echo Admin paneli otomatik olarak tarayicida acilacak...
@@ -53,7 +53,7 @@ echo.
 
 :: 3 saniye bekle ve admin panelini aç
 timeout /t 3 /nobreak >nul
-start "" "http://127.0.0.1:5000/admin-panel.html"
+start "" "http://127.0.0.1:5001/admin-panel.html"
 
 :: Python sunucusunu başlat
 "%PYTHON_EXE%" chatbot_server.py

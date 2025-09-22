@@ -1,0 +1,363 @@
+{
+  "company_info": {
+    "name": "Eraco Chiller",
+    "description": "Endüstriyel Soğutma Grupları",
+    "website": "https://www.eracochillers.com/",
+    "contact": {
+      "address": "Ziya Gökalp Mah. Süleyman Demirel Bulvarı Mall Of İstanbul The Office No:7 E Kat:17 D:136 Başakşehir / İSTANBUL",
+      "email": "info@eracochillers.com",
+      "phone": "+90 (212) 642 70 42"
+    },
+    "statistics": {
+      "export_rate": "73%",
+      "employees": "162+",
+      "customers": "9.250+",
+      "production_area": "21.000 m²",
+      "annual_capacity": "1300+"
+    }
+  },
+  "products": [
+    {
+      "series": "EAS",
+      "name": "EAS Serisi Hava Soğutmalı Chillerler & Isı Pompaları",
+      "type": "Hava Soğutmalı Chillerler & Isı Pompaları",
+      "compressor": "Scroll Kompresör",
+      "power_range": "74,5-1551 kW",
+      "category": "hava-sogutmali-chiller",
+      "description": "Scroll kompresörlü hava soğutmalı chiller ve ısı pompası serisi, çok amaçlı kullanım"
+    },
+    {
+      "series": "EAS.HK",
+      "name": "EAS.HK Serisi Hava Soğutmalı Chillerler & Isı Pompaları",
+      "type": "Hava Soğutmalı Chillerler & Isı Pompaları",
+      "compressor": "Scroll, Entegre Tank&Pompa",
+      "power_range": "2,5-256 kW",
+      "category": "hava-sogutmali-chiller",
+      "description": "Entegre tank ve pompa özellikli scroll kompresörlü hava soğutmalı chiller serisi"
+    },
+    {
+      "series": "EAS.VI+1",
+      "name": "EAS.VI+1 Serisi Hava Soğutmalı Chiller",
+      "type": "Hava Soğutmalı Chiller",
+      "compressor": "Invertör Scroll Kompresör",
+      "power_range": "68-871 kW",
+      "category": "hava-sogutmali-chiller",
+      "description": "İnvertör teknolojili scroll kompresörlü hava soğutmalı chiller serisi, enerji verimliliği yüksek"
+    },
+    {
+      "series": "TCH",
+      "name": "TCH Serisi Turbocor Chillerler",
+      "type": "Santrifüj Yağsız Turbocor Chillerler",
+      "compressor": "Turbocor Kompresör",
+      "power_range": "200-2000 kW",
+      "category": "turbocor-chiller",
+      "description": "Santrifüj yağsız turbocor kompresörlü chiller serisi, yüksek verimlilik"
+    },
+    {
+      "series": "EAW",
+      "name": "EAW Serisi Hava Soğutmalı Chiller",
+      "type": "Hava soğutmalı Chiller",
+      "compressor": "Vidalı Kompresör",
+      "power_range": "496-1950 kW",
+      "category": "hava-sogutmali-chiller",
+      "description": "Vidalı kompresörlü hava soğutmalı chiller serisi, yüksek kapasiteli endüstriyel uygulamalar için ideal"
+    },
+    {
+      "series": "EAW.VI+1",
+      "name": "EAW.VI+1 Serisi Hava Soğutmalı Chiller",
+      "type": "Hava Soğutmalı Chiller",
+      "compressor": "Invertör Vidalı Kompresör",
+      "power_range": "350-1520 kW",
+      "category": "hava-sogutmali-chiller",
+      "description": "İnvertör vidalı kompresörlü hava soğutmalı chiller serisi, yüksek kapasiteli uygulamalar"
+    },
+    {
+      "series": "EAS.FC",
+      "name": "EAS.FC Serisi Free Cooling Chillerler",
+      "type": "Free Cooling Chillerler",
+      "compressor": "Scroll Kompresör",
+      "power_range": "77-1152 kW",
+      "category": "free-cooling-chiller",
+      "description": "Free cooling özellikli scroll kompresörlü chiller serisi, enerji tasarrufu sağlar"
+    },
+    {
+      "series": "EAW.FC",
+      "name": "EAW.FC Serisi Free Cooling Chillerler",
+      "type": "Free Cooling Chillerler",
+      "compressor": "Vidalı Kompresör",
+      "power_range": "490-1920 kW",
+      "category": "free-cooling-chiller",
+      "description": "Free cooling özellikli vidalı kompresörlü chiller serisi, yüksek kapasiteli uygulamalar"
+    },
+    {
+      "series": "EAW.DC.FC.VI+1",
+      "name": "EAW.DC.FC.VI+1 Serisi Free Cooling Chillerler",
+      "type": "Free Cooling Chillerler",
+      "compressor": "Invertör Vidalı Kompresör",
+      "power_range": "330-1560 kW",
+      "category": "free-cooling-chiller",
+      "description": "İnvertör vidalı kompresörlü free cooling chiller serisi, yüksek kapasiteli uygulamalar için"
+    },
+    {
+      "series": "EWS",
+      "name": "EWS Serisi Su Soğutmalı Chillerler",
+      "type": "Su Soğutmalı Chillerler",
+      "compressor": "Scroll Kompresör",
+      "power_range": "74-392 kW",
+      "category": "su-sogutmali-chiller",
+      "description": "Scroll kompresörlü su soğutmalı chiller serisi, kompakt tasarım"
+    },
+    {
+      "series": "EWS.HK",
+      "name": "EWS.HK Serisi Su Soğutmalı Chillerler",
+      "type": "Su Soğutmalı Chillerler",
+      "compressor": "Scroll, Entegre Tank&Pompa",
+      "power_range": "15-256 kW",
+      "category": "su-sogutmali-chiller",
+      "description": "Entegre tank ve pompa özellikli scroll kompresörlü su soğutmalı chiller serisi"
+    },
+    {
+      "series": "EWS.VI+1",
+      "name": "EWS.VI+1 Serisi Su Soğutmalı Chillerler",
+      "type": "Su Soğutmalı Chillerler",
+      "compressor": "İnvertör Scroll Kompresör",
+      "power_range": "74-392 kW",
+      "category": "su-sogutmali-chiller",
+      "description": "İnvertör teknolojili scroll kompresörlü su soğutmalı chiller serisi"
+    },
+    {
+      "series": "EWW",
+      "name": "EWW Serisi Su Soğutmalı Chillerler",
+      "type": "Su Soğutmalı Chillerler",
+      "compressor": "Vidalı Kompresör",
+      "power_range": "350-1500 kW",
+      "category": "su-sogutmali-chiller",
+      "description": "Vidalı kompresörlü su soğutmalı chiller serisi, yüksek kapasiteli uygulamalar"
+    },
+    {
+      "series": "EWW.VI+1",
+      "name": "EWW.VI+1 Serisi Su Soğutmalı Chillerler",
+      "type": "Su Soğutmalı Chillerler",
+      "compressor": "İnvertör Vidalı Kompresör",
+      "power_range": "350-1500 kW",
+      "category": "su-sogutmali-chiller",
+      "description": "İnvertör vidalı kompresörlü su soğutmalı chiller serisi, enerji verimliliği yüksek"
+    },
+    {
+      "series": "EAS.CC",
+      "name": "EAS.CC Serisi Ayrık Tip Kondenserli Soğutma Grupları",
+      "type": "Ayrık Tip Kondenserli Soğutma Grupları",
+      "compressor": "Scroll Kompresör",
+      "power_range": "74-1551 kW",
+      "category": "ayrik-tip-kondenser",
+      "description": "Ayrık tip kondenserli scroll kompresörlü soğutma grubu serisi"
+    },
+    {
+      "series": "EAW.CC",
+      "name": "EAW.CC Serisi Ayrık Tip Kondenserli Soğutma Grupları",
+      "type": "Ayrık Tip Kondenserli Soğutma Grupları",
+      "compressor": "Vidalı Kompresör",
+      "power_range": "496-1950 kW",
+      "category": "ayrik-tip-kondenser",
+      "description": "Ayrık tip kondenserli vidalı kompresörlü soğutma grubu serisi"
+    },
+    {
+      "series": "COR",
+      "name": "COR Serisi Condensing Üniteler",
+      "type": "Condensing Üniteler",
+      "compressor": "Scroll/Vidalı Kompresör",
+      "power_range": "15-2000 kW",
+      "category": "condensing-unite",
+      "description": "Condensing ünite serisi, çok amaçlı kullanım"
+    },
+    {
+      "series": "CUA",
+      "name": "CUA Serisi Çok Amaçlı Üniteler",
+      "type": "Çok Amaçlı Üniteler",
+      "compressor": "Scroll/Vidalı Kompresör",
+      "power_range": "15-2000 kW",
+      "category": "cok-amacli-unite",
+      "description": "Çok amaçlı ünite serisi, esnek kullanım"
+    },
+    {
+      "series": "ER.FCV",
+      "name": "ER.FCV Serisi Kuru Soğutucular",
+      "type": "Kuru Soğutucular",
+      "compressor": "Fan Sistemi",
+      "power_range": "50-2000 kW",
+      "category": "kuru-sogutucu",
+      "description": "Kuru soğutucu serisi, su soğutmalı sistemler için"
+    },
+    {
+      "series": "PTS",
+      "name": "PTS Serisi Hidronik Üniteler",
+      "type": "Hidronik Üniteler",
+      "compressor": "Pompa Sistemi",
+      "power_range": "10-500 kW",
+      "category": "hidronik-unite",
+      "description": "Hidronik ünite serisi, pompa ve tank sistemleri"
+    },
+    {
+      "series": "ER.IC",
+      "name": "ER.IC Serisi Özel Üniteler",
+      "type": "Özel Üniteler",
+      "compressor": "Özel Tasarım",
+      "power_range": "Özel Kapasite",
+      "category": "ozel-unite",
+      "description": "Özel tasarım ünite serisi, müşteri ihtiyaçlarına göre"
+    },
+    {
+      "series": "KSI",
+      "name": "KSI Serisi Kalıp Şartlandırıcı",
+      "type": "Kalıp Şartlandırıcı",
+      "compressor": "Scroll Kompresör",
+      "power_range": "15-200 kW",
+      "category": "kalip-sartlandirici",
+      "description": "Kalıp şartlandırıcı serisi, plastik endüstrisi için"
+    },
+    {
+      "series": "LSR",
+      "name": "LSR Serisi Extruder Film Soğutucu",
+      "type": "Extruder Film Soğutucu",
+      "compressor": "Scroll Kompresör",
+      "power_range": "30-300 kW",
+      "category": "extruder-film-sogutucu",
+      "description": "Extruder film soğutucu serisi, plastik film üretimi için"
+    },
+    {
+      "series": "EAS.LT",
+      "name": "EAS.LT Serisi Hava Soğutmalı Chillerler",
+      "type": "Hava Soğutmalı Chillerler",
+      "compressor": "Scroll, Düşük Sıcaklık Çıkışı",
+      "power_range": "15-423 kW",
+      "category": "hava-sogutmali-chiller",
+      "description": "Düşük sıcaklık çıkışlı scroll kompresörlü hava soğutmalı chiller serisi"
+    },
+    {
+      "series": "EAW.LT",
+      "name": "EAW.LT Serisi Hava Soğutmalı Chillerler",
+      "type": "Hava Soğutmalı Chillerler",
+      "compressor": "Vidalı, Düşük Sıcaklık Çıkışı",
+      "power_range": "34-360 kW",
+      "category": "hava-sogutmali-chiller",
+      "description": "Düşük sıcaklık çıkışlı vidalı kompresörlü hava soğutmalı chiller serisi"
+    },
+    {
+      "series": "EAS.HK.LT",
+      "name": "EAS.HK.LT Serisi Hava Soğutmalı Chillerler",
+      "type": "Hava Soğutmalı Chillerler",
+      "compressor": "Scroll, Entegre Tank&Pompa",
+      "power_range": "15-423 kW",
+      "category": "hava-sogutmali-chiller",
+      "description": "Düşük sıcaklık çıkışlı entegre tank ve pompa özellikli scroll kompresörlü chiller serisi"
+    }
+  ],
+  "applications": [
+    {
+      "name": "MR Görüntüleme Soğutma",
+      "description": "MR cihazları için özel soğutma çözümleri"
+    },
+    {
+      "name": "Veri Merkezi Soğutma",
+      "description": "Veri merkezleri için yüksek verimli soğutma sistemleri"
+    },
+    {
+      "name": "Plastik Soğutma",
+      "description": "Plastik endüstrisi için özel soğutma çözümleri"
+    },
+    {
+      "name": "Buz Pateni Soğutma",
+      "description": "Buz pateni sahaları için soğutma sistemleri"
+    },
+    {
+      "name": "Yiyecek ve İçecek Soğutma Sistemleri",
+      "description": "Gıda endüstrisi için hijyenik soğutma çözümleri"
+    },
+    {
+      "name": "HVAC İklimlendirme",
+      "description": "Bina iklimlendirme sistemleri için chiller çözümleri"
+    }
+  ],
+  "product_categories": [
+    {
+      "name": "Soğutma Grupları & Isı Pompaları",
+      "subcategories": [
+        "Hava Soğutmalı Chillerler & Isı Pompaları",
+        "Free Cooling Chillerler",
+        "Ayrık Tip Kondenserli Soğutma Grupları",
+        "Su Soğutmalı Chillerler"
+      ]
+    },
+    {
+      "name": "Condensing Üniteler & Çok Amaçlı Ünite",
+      "subcategories": [
+        "Ayrık Tip Kondenser",
+        "Condensing Ünite",
+        "Polyvalent Üniteler"
+      ]
+    },
+    {
+      "name": "Santrifüj Yağsız Turbocor Chillerler",
+      "subcategories": [
+        "Santrifüj Yağsız Turbocor Chillerler"
+      ]
+    },
+    {
+      "name": "Kuru Soğutucular",
+      "subcategories": [
+        "Kuru Soğutucular",
+        "Hidronik Üniteler"
+      ]
+    },
+    {
+      "name": "Özel Üniteler",
+      "subcategories": [
+        "Özel Üniteler"
+      ]
+    }
+  ],
+  "news": [
+    {
+      "date": "13 Ağustos",
+      "title": "Eraco Chillers Çalışanları Yangın Güvenliği Eğitimini Başarıyla Tamamladı"
+    },
+    {
+      "date": "13 Ağustos", 
+      "title": "Eraco Ekibi Yoğun Teknik Eğitim Programını Tamamladı"
+    },
+    {
+      "date": "02 Ağustos",
+      "title": "OEM iş birliğimiz kapsamında gerçekleşen ziyaret, teknik bilgi paylaşımı ve Refcomp vidalı kompresör eğitimi ile verimli geçti"
+    },
+    {
+      "date": "28 Temmuz",
+      "title": "Eraco Chillers 100 Günü İş Kazasız Tamamladı"
+    },
+    {
+      "date": "25 Temmuz",
+      "title": "Eraco Chillers 2. Çeyrek KPI Toplantısını Gerçekleştirdi"
+    },
+    {
+      "date": "15 Temmuz",
+      "title": "Eraco Chillers Geleceğin Teknik Uzmanlarını Fabrikasında Ağırladı"
+    }
+  ],
+  "documents": [
+    {
+      "name": "2024 Ürün Kataloğu",
+      "type": "katalog"
+    },
+    {
+      "name": "2025 Ürün Kataloğu", 
+      "type": "katalog"
+    }
+  ],
+  "philosophy": {
+    "title": "ÖDÜN VERMEDEN PERFORMANS VE SÜRDÜRÜLEBİLİRLİK",
+    "description": "Soğutma sistemleri, işiniz ve çevremizdeki çevre üzerinde belirleyici bir etkiye sahiptir. Akıllı Proses Soğutma Sistemleri ile rekabet gücünüzü artırın ve çevreye saygı gösterin."
+  },
+  "innovation": {
+    "title": "YENİLİK ÇÖZÜMLERİ",
+    "description": "ERACO ile Sizde Yenilik Yarışında Daima 1 Adım Önde Olun!"
+  }
+}

@@ -223,9 +223,7 @@ class ChatbotWidget {
     try {
       const response = await fetch('./chiller_faq.json');
       this.faqData = await response.json();
-      console.log('Chiller FAQ verileri yüklendi:', this.faqData);
     } catch (error) {
-      console.error('FAQ verileri yüklenemedi:', error);
     }
   }
 
@@ -342,7 +340,6 @@ document.addEventListener("DOMContentLoaded", () => {
 function addCustomResponse(trigger, response) {
   if (window.chatbot) {
     // Add custom response logic here
-    console.log("Custom response added:", trigger, response);
   }
 }
 

@@ -249,7 +249,6 @@ document.addEventListener("DOMContentLoaded", () => {
 function addCustomResponse(trigger, response) {
   if (window.chatbot) {
     // Add custom response logic here
-    console.log("Custom response added:", trigger, response);
   }
 }
 

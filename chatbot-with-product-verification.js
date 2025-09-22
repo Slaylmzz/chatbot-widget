@@ -1,6 +1,6 @@
 class ChatbotWidgetWithProductVerification {
   constructor() {
-    this.apiBaseUrl = "http://127.0.0.1:5000/api";
+    this.apiBaseUrl = "http://127.0.0.1:5001/api";
     this.userId = null;
     this.isEmailVerified = false;
     this.isProductVerified = false;
@@ -10,6 +10,9 @@ class ChatbotWidgetWithProductVerification {
     this.resetData = null;
     this.errorData = null;
     this.messageCount = 0;
+    
+    // Oturum bazlı hafıza - sayfa yenilendiğinde sıfırlanır
+    this.sessionMemory = this.loadSessionMemory();
 
     this.initializeElements();
     this.bindEvents();
@@ -19,8 +22,6 @@ class ChatbotWidgetWithProductVerification {
   }
 
   initializeElements() {
-    console.log("Initializing elements...");
-
     // Ana elementler
     this.toggle = document.getElementById("chatbotToggle");
     this.container = document.getElementById("chatbotContainer");
@@ -71,11 +72,6 @@ class ChatbotWidgetWithProductVerification {
     this.technicalServiceForm = document.getElementById("technicalServiceForm");
     this.cancelServiceForm = document.getElementById("cancelServiceForm");
 
-    console.log("Elements initialized:", {
-      chatMessages: this.chatMessages,
-      chatInput: this.chatInput,
-      sendMessageBtn: this.sendMessageBtn,
-    });
   }
 
   bindEvents() {
@@ -135,9 +131,7 @@ class ChatbotWidgetWithProductVerification {
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
       this.faqData = await response.json();
-      console.log("✅ FAQ verileri yüklendi:", this.faqData);
     } catch (error) {
-      console.error("❌ FAQ verileri yüklenemedi:", error);
       this.faqData = null;
     }
   }
@@ -149,9 +143,7 @@ class ChatbotWidgetWithProductVerification {
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
       this.resetData = await response.json();
-      console.log("✅ Reset talimatları yüklendi:", this.resetData);
     } catch (error) {
-      console.error("❌ Reset verileri yüklenemedi:", error);
       this.resetData = null;
     }
   }
@@ -163,11 +155,58 @@ class ChatbotWidgetWithProductVerification {
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
       this.errorData = await response.json();
-      console.log("✅ Hata kodları yüklendi:", this.errorData);
     } catch (error) {
-      console.error("❌ Hata kodları yüklenemedi:", error);
       this.errorData = null;
     }
+  }
+
+  // Oturum bazlı hafıza fonksiyonları
+  loadSessionMemory() {
+    try {
+      const saved = sessionStorage.getItem('chatbot_session_memory');
+      return saved ? JSON.parse(saved) : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  saveSessionMemory() {
+    try {
+      sessionStorage.setItem('chatbot_session_memory', JSON.stringify(this.sessionMemory));
+    } catch (error) {
+    }
+  }
+
+  addToSessionMemory(userMessage, botResponse) {
+    this.sessionMemory.push({
+      user: userMessage,
+      bot: botResponse,
+      timestamp: new Date().toISOString()
+    });
+    
+    // Son 10 mesajı tut (5 konuşma çifti)
+    if (this.sessionMemory.length > 10) {
+      this.sessionMemory.shift();
+    }
+    
+    this.saveSessionMemory();
+  }
+
+  getSessionContext() {
+    if (this.sessionMemory.length === 0) {
+      return "";
+    }
+    
+    // Sadece son 2 konuşma çiftini gönder (4 mesaj)
+    const recentMessages = this.sessionMemory.slice(-4);
+    
+    let context = "\n\n📝 **ÖNCEKİ KONUŞMA:**\n";
+    for (let i = 0; i < recentMessages.length; i++) {
+      const msg = recentMessages[i];
+      context += `${msg.user} → ${msg.bot.substring(0, 100)}${msg.bot.length > 100 ? '...' : ''}\n`;
+    }
+    
+    return context;
   }
 
   findFAQAnswer(userMessage) {
@@ -294,7 +333,6 @@ class ChatbotWidgetWithProductVerification {
         this.updateProductList();
       }
     } catch (error) {
-      console.error("Ürünler yüklenemedi:", error);
     }
   }
 
@@ -337,17 +375,24 @@ class ChatbotWidgetWithProductVerification {
         body: JSON.stringify({ email }),
       });
 
-      console.log("Response status:", response.status);
-      console.log("Response ok:", response.ok);
-
       const data = await response.json();
-      console.log("Response data:", data);
 
       if (data.success) {
         this.userId = data.user_id;
 
-        // Otomatik doğrulama kontrolü
-        if (data.auto_verified) {
+        // Test kodu kontrolü
+        if (data.test_code) {
+          this.showEmailStatus(
+            `Test kodu oluşturuldu: ${data.test_code}`,
+            "success"
+          );
+          this.emailForm.style.display = "none";
+          this.emailCodeForm.style.display = "block";
+          this.clearEmailCodeInputs();
+          // Test kodunu otomatik doldur
+          this.fillTestCode(data.test_code);
+          this.emailCodeInputs[0].focus();
+        } else if (data.auto_verified) {
           this.isEmailVerified = true;
           this.showProductVerificationScreen();
         } else {
@@ -364,7 +409,6 @@ class ChatbotWidgetWithProductVerification {
         this.showEmailStatus(data.message, "error");
       }
     } catch (error) {
-      console.error("Register error:", error);
       this.showEmailStatus("Bağlantı hatası. Lütfen tekrar deneyin.", "error");
     } finally {
       this.sendCodeBtn.disabled = false;
@@ -483,6 +527,15 @@ class ChatbotWidgetWithProductVerification {
     });
   }
 
+  fillTestCode(code) {
+    // Test kodunu otomatik doldur
+    for (let i = 0; i < code.length && i < this.emailCodeInputs.length; i++) {
+      this.emailCodeInputs[i].value = code[i];
+    }
+    // Otomatik doğrulama yap
+    setTimeout(() => this.verifyEmailCode(), 500);
+  }
+
   showEmailStatus(message, type) {
     this.emailVerificationStatus.textContent = message;
     this.emailVerificationStatus.className = `verification-status ${type}`;
@@ -564,7 +617,6 @@ class ChatbotWidgetWithProductVerification {
     // Konum iznini sadece kullanıcı etkileşimi sonrası iste
     setTimeout(() => {
       if (navigator.geolocation) {
-        console.log("Konum izni isteniyor...");
         navigator.geolocation.getCurrentPosition(
           (position) => {
             this.userLocation = {
@@ -572,14 +624,9 @@ class ChatbotWidgetWithProductVerification {
               longitude: position.coords.longitude,
               accuracy: position.coords.accuracy,
             };
-            console.log("Konum alındı:", this.userLocation);
           },
           (error) => {
-            console.log("Konum alınamadı:", error.message);
             if (error.code === 1) {
-              console.log(
-                "Konum izni reddedildi. Tarayıcı ayarlarından konum iznini açabilirsiniz."
-              );
             }
           },
           {
@@ -589,7 +636,6 @@ class ChatbotWidgetWithProductVerification {
           }
         );
       } else {
-        console.log("Tarayıcı konum desteği yok");
       }
     }, 1000);
   }
@@ -763,7 +809,6 @@ class ChatbotWidgetWithProductVerification {
     submitBtn.innerHTML = '<div class="loading"></div> Gönderiliyor...';
 
     try {
-      console.log("Form gönderiliyor:", formData);
 
       const response = await fetch(`${this.apiBaseUrl}/technical-service`, {
         method: "POST",
@@ -773,14 +818,12 @@ class ChatbotWidgetWithProductVerification {
         body: JSON.stringify(formData),
       });
 
-      console.log("Sunucu yanıtı:", response.status);
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
       const data = await response.json();
-      console.log("Yanıt verisi:", data);
 
       if (data.success) {
         alert(
@@ -810,7 +853,6 @@ class ChatbotWidgetWithProductVerification {
         alert("Bir hata oluştu: " + data.message);
       }
     } catch (error) {
-      console.error("Form gönderme hatası:", error);
       setTimeout(() => {
         this.addMessage("Bağlantı hatası. Lütfen tekrar deneyin.", "bot");
       }, 800);
@@ -828,16 +870,9 @@ class ChatbotWidgetWithProductVerification {
     this.chatInput.value = "";
     this.messageCount++;
 
-    console.log("🔍 Mesaj analiz ediliyor:", message);
-    console.log("📊 Veri durumu:", {
-      faqData: !!this.faqData,
-      resetData: !!this.resetData,
-      errorData: !!this.errorData,
-    });
 
     // Hata kodu kontrolü (en öncelikli)
     const machineType = this.detectMachineType(message);
-    console.log("🔧 Tespit edilen makine tipi:", machineType);
 
     if (machineType) {
       const errorInfo = this.getErrorCodeInfo(message);
@@ -887,9 +922,7 @@ class ChatbotWidgetWithProductVerification {
     }
 
     // FAQ kontrolü
-    console.log("❓ FAQ aranıyor...");
     const faqAnswer = this.findFAQAnswer(message);
-    console.log("💡 Bulunan FAQ:", faqAnswer);
 
     if (faqAnswer) {
       setTimeout(() => {
@@ -930,7 +963,48 @@ class ChatbotWidgetWithProductVerification {
       return;
     }
 
-    // Genel bot yanıtı - her zaman çalışsın
+    // Backend API'ye gönder (Gemini API için)
+    try {
+      
+      // Oturum hafızasını mesajla birlikte gönder
+      const sessionContext = this.getSessionContext();
+      const messageWithContext = sessionContext ? `${message}${sessionContext}` : message;
+      
+      const response = await fetch(`${this.apiBaseUrl}/chat`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          user_id: this.userId,
+          message: messageWithContext,
+        }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        if (data.success) {
+          
+          // Oturum hafızasına ekle
+          this.addToSessionMemory(message, data.response);
+          
+          setTimeout(() => {
+            this.addMessage(data.response, "bot");
+            
+            // Show technical service prompt after 2 messages
+            if (this.messageCount >= 2) {
+              setTimeout(() => {
+                this.technicalServicePrompt.style.display = "block";
+              }, 2000);
+            }
+          }, 500);
+          return;
+        }
+      }
+    } catch (error) {
+    }
+
+    // Fallback: Genel bot yanıtı
     setTimeout(() => {
       this.addMessage(
         "Merhaba! Size nasıl yardımcı olabilirim? 😊\n\n" +
@@ -989,14 +1063,8 @@ class ChatbotWidgetWithProductVerification {
   }
 
   addMessage(message, sender) {
-    console.log("addMessage called:", {
-      message,
-      sender,
-      chatMessages: this.chatMessages,
-    });
 
     if (!this.chatMessages) {
-      console.error("chatMessages element not found!");
       return;
     }
 
@@ -1063,7 +1131,6 @@ class ChatbotWidgetWithProductVerification {
       </div>
     `;
 
-    console.log("Appending message to chatMessages:", messageDiv);
     this.chatMessages.appendChild(messageDiv);
     this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
 
@@ -1076,7 +1143,6 @@ class ChatbotWidgetWithProductVerification {
       messageDiv.style.transform = "translateY(0)";
     }, 50);
 
-    console.log("Message added successfully");
   }
 
   detectMachineType(userMessage) {

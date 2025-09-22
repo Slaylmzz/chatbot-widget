@@ -288,9 +288,7 @@
                     const errorResponse = await fetch('./urun_hatalari.json');
                     this.errorData = await errorResponse.json();
                     
-                    console.log('Tüm veriler yüklendi');
                 } catch (error) {
-                    console.error('Veri yükleme hatası:', error);
                 }
             }
             
